@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <title>【教材用】ワンクリック詐欺体験デモ画面</title>
+    <style>
+        .edu-warning-banner {
+            background-color: #ffff00;
+            color: #000000;
+            font-size: 18px;
+            font-weight: bold;
+            padding: 15px;
+            text-align: center;
+            border-bottom: 5px solid #ff0000;
+            position: sticky;
+            top: 0;
+            z-index: 9999;
+            font-family: sans-serif;
+        }
+
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            font-family: 'Impact', 'MS PGothic', sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 0 0 50px 0;
+        }
+
+        .content-wrapper {
+            padding: 50px 20px;
+        }
+
+        h1 {
+            color: #ff0000;
+            font-size: 50px;
+            text-shadow: 2px 2px 5px #ffff00;
+            animation: blink 1s infinite alternate;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            color: #ffff00;
+            font-size: 30px;
+            border-bottom: 3px dashed #ff0000;
+            display: inline-block;
+            padding-bottom: 5px;
+            margin-bottom: 40px;
+        }
+
+        p.charge-text {
+            font-size: 36px;
+            font-weight: bold;
+            color: #ffffff;
+            background-color: #ff0000;
+            padding: 20px;
+            border: 8px solid #ffff00;
+            display: inline-block;
+            animation: shake 0.5s infinite;
+            box-shadow: 0 0 20px #ff0000;
+        }
+
+        h3 {
+            color: #00ff00;
+            font-size: 28px;
+            margin-top: 50px;
+            text-shadow: 0 0 5px #00ff00;
+        }
+
+        table {
+            margin: 0 auto 30px auto;
+            border-collapse: collapse;
+            background-color: #111111;
+            color: #00ff00;
+            box-shadow: 0 0 15px #00ff00;
+            width: 80%;
+            max-width: 600px;
+        }
+
+        th, td {
+            border: 2px solid #00ff00;
+            padding: 15px;
+            font-size: 22px;
+        }
+
+        th {
+            background-color: #222222;
+            width: 30%;
+        }
+
+        @keyframes blink {
+            0% { opacity: 1; } 
+            80% { opacity: 0; } 
+            100% { opacity: 1; } 
+        }
+
+        @keyframes shake {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            10% { transform: translate(-1px, -2px) rotate(-1deg); }
+            20% { transform: translate(-3px, 0px) rotate(1deg); }
+            30% { transform: translate(3px, 2px) rotate(0deg); }
+            40% { transform: translate(1px, -1px) rotate(1deg); }
+            50% { transform: translate(-1px, 2px) rotate(-1deg); }
+            60% { transform: translate(-3px, 1px) rotate(0deg); }
+            70% { transform: translate(3px, 1px) rotate(-1deg); }
+            80% { transform: translate(-1px, -1px) rotate(1deg); }
+            90% { transform: translate(1px, 2px) rotate(0deg); }
+            100% { transform: translate(1px, -2px) rotate(-1deg); }
+        }
+
+        .timer-container {
+            background-color: #111111;
+            color: #ff0000;
+            border: 3px double #ff0000;
+            font-size: 20px;
+            padding: 15px;
+            margin: 20px auto;
+            width: 80%;
+            max-width: 600px;
+            font-family: monospace;
+        }
+
+        #countdown {
+            font-size: 40px;
+            font-weight: bold;
+            color: #ffff00;
+            display: block;
+            margin-top: 10px;
+            text-shadow: 0 0 10px #ff0000;
+        }
+
+        .info-container {
+            background-color: #1a0000;
+            border: 2px solid #ff0000;
+            margin: 20px auto;
+            padding: 20px;
+            width: 80%;
+            max-width: 600px;
+            box-shadow: 0 0 15px #ff0000;
+        }
+
+        .info-title {
+            color: #ff0000;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        .info-container table {
+            width: 100%;
+            border-collapse: collapse;
+            box-shadow: none;
+            margin-bottom: 10px;
+        }
+
+        .info-container th, .info-container td {
+            font-size: 16px;
+            padding: 10px;
+            border: 1px solid #ff0000;
+            text-align: left;
+        }
+
+        .info-container th {
+            background-color: #330000;
+            color: #ffff00;
+            width: 35%;
+        }
+
+        .info-container td {
+            background-color: #000000;
+            color: #ffffff;
+            font-family: monospace;
+            word-break: break-all;
+        }
+
+        .warning-sub-text {
+            color: #ff3333 !important;
+            font-size: 14px !important;
+            background-color: transparent !important;
+            border: none !important;
+            animation: none !important;
+            box-shadow: none !important;
+            margin: 10px 0 0 0 !important;
+            padding: 0 !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="content-wrapper">
+        <h1>会員登録ありがとうございます</h1>
+        <h2>個人情報の登録が完了しました</h2>
+        
+        <p class="charge-text">24時間以内に以下の口座に100,000円振り込んでください</p>
+
+        <div class="timer-container">
+            【警告】あなたのIPアドレスからアクセスを検知しました。<br>
+            法的措置を取るまで：<span id="countdown">24:00:00</span>
+        </div>
+
+        <div class="info-container">
+            <div class="info-title">あなたの接続情報を記録しました</div>
+            <table>
+                <tr>
+                    <th>IPアドレス</th>
+                    <td id="user-ip">取得中...</td>
+                </tr>
+                <tr>
+                    <th>OS / 端末情報</th>
+                    <td id="user-os">取得中...</td>
+                </tr>
+                <tr>
+                    <th>ブラウザ</th>
+                    <td id="user-browser">取得中...</td>
+                </tr>
+            </table>
+            <p class="warning-sub-text">※プロバイダへの身元照会手続きを開始しました。</p>
+        </div>
+
+        <h3>お振込先</h3>
+        <table>
+            <tr>
+                <th>銀行名</th>
+                <td>世界銀行</td>
+            </tr>
+            <tr>
+                <th>支店名</th>
+                <td>日本支店</td>
+            </tr>
+            <tr>
+                <th>口座種別</th>
+                <td>普通預金</td>
+            </tr>
+            <tr>
+                <th>口座番号</th>
+                <td>12621475</td>
+            </tr>
+        </table>
+
+        <h3>ご連絡先</h3>
+        <table>
+            <tr>
+                <th>電話番号</th>
+                <td>1234-456-789</td>
+            </tr>
+            <tr>
+                <th>メールアドレス</th>
+                <td>123example@example.com</td>
+            </tr>
+        </table>
+    </div>
+
+<script>
+    setTimeout(function() {
+        var banner = document.createElement('div');
+        banner.className = 'edu-warning-banner';
+        banner.innerHTML = 'これは「情報I」の授業用デモ画面です。実際の請求ではありません。';
+        document.body.insertBefore(banner, document.body.firstChild);
+    }, 5000);
+
+    let totalSeconds = 24 * 60 * 60; 
+    const timerElement = document.getElementById('countdown');
+
+    const countdownTimer = setInterval(() => {
+        if (totalSeconds <= 0) {
+            clearInterval(countdownTimer);
+            timerElement.textContent = "00:00:00 (期限切れ)";
+            return;
+        }
+
+        totalSeconds--;
+
+        const hours = Math.floor(totalSeconds / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+
+        const hStr = String(hours).padStart(2, '0');
+        const mStr = String(minutes).padStart(2, '0');
+        const sStr = String(seconds).padStart(2, '0');
+
+        timerElement.textContent = `${hStr}:${mStr}:${sStr}`;
+    }, 1000);
+
+    const ua = navigator.userAgent;
+    let os = "不明なOS";
+    let browser = "不明なブラウザ";
+
+    if (ua.indexOf("Windows NT 10.0") !== -1) os = "Windows 10 / 11";
+    else if (ua.indexOf("Macintosh") !== -1) os = "macOS (Mac)";
+    else if (ua.indexOf("iPhone") !== -1) os = "iPhone (iOS)";
+    else if (ua.indexOf("iPad") !== -1) os = "iPad (iPadOS)";
+    else if (ua.indexOf("Android") !== -1) os = "Android 端末";
+    else if (ua.indexOf("X11") !== -1 || ua.indexOf("Linux") !== -1) os = "Linux OS";
+
+    if (ua.indexOf("Chrome") !== -1 && ua.indexOf("Edge") === -1) browser = "Google Chrome";
+    else if (ua.indexOf("Safari") !== -1 && ua.indexOf("Chrome") === -1) browser = "Safari";
+    else if (ua.indexOf("Edge") !== -1) browser = "Microsoft Edge";
+    else if (ua.indexOf("Firefox") !== -1) browser = "Mozilla Firefox";
+
+    document.getElementById('user-os').textContent = os;
+    document.getElementById('user-browser').textContent = browser;
+
+    function generateDummyIP() {
+        const p1 = Math.floor(Math.random() * 223) + 1;
+        const p2 = Math.floor(Math.random() * 255);
+        const p3 = Math.floor(Math.random() * 255);
+        const p4 = Math.floor(Math.random() * 254) + 1;
+        return `${p1}.${p2}.${p3}.${p4}`;
+    }
+
+    setTimeout(() => {
+        document.getElementById('user-ip').textContent = generateDummyIP();
+    }, 800);
+</script>
+</body>
+</html>
